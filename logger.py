@@ -24,7 +24,7 @@ def clean_data(df):
     bool_columns = ['OnlineOrderFlag', 'PromotionApplied','ReturnFlag']
     for col in bool_columns:
         if col in df.columns:
-            df[col] = df[col].map({'TRUE':1, 'FALSE':0}) 
+            df[col] = (df[col].astype(str).str.lower().map({'TRUE':1, 'FALSE':0}).fillna(0).astype(int)) 
     
     return df
 

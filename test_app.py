@@ -21,15 +21,15 @@ def test_load_csv_to_db():
     assert n>0, f"No rows loaded into database! Found: {n}"
    
  
-    def test_clean_total_price():
-        # Test if TotalPrice column is cleaned and converted to float
-        assert df["TotalPrice"].dtype == float, " 'Totalprice' is not a  float! "
+def test_clean_total_price(df):
+    # Test if TotalPrice column is cleaned and converted to float
+    assert df["TotalPrice"].dtype == float, " 'Totalprice' is not a  float! "
       
 
-    def test_online_order_flag():
-        #Test if OnlineOrderFlag column is correctly converted to 0/1
-
-        assert set(df["OnlineOrderFlag"].unique()).issubset({0,1}), " OnlineOrderFlag not converted to 0/1!"
+def test_online_order_flag(df):
+   #Test if OnlineOrderFlag column contains only binary values(0,1) and no missing data     
+   assert df["OnlineOrderFlag"].notnull().all()
+   assert set(df["OnlineOrderFlag"].unique()).issubset({0, 1})
        
         
     
